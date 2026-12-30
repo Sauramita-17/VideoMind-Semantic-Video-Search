@@ -1,76 +1,131 @@
-# VideoMind Mini Project
+# 🎬 VideoMind – AI-Powered Semantic Search Engine for Videos
 
-A small proof-of-concept semantic video search app. Upload a video, enter a natural-language query, and retrieve sampled frames ranked by CLIP image-text cosine similarity.
+**VideoMind** is a Python-based semantic video search application that allows users to find relevant visual moments in videos using natural-language queries.
 
-## Implemented in this prototype
+Instead of manually watching an entire video, users can upload a video, describe the scene they are looking for, and retrieve the most relevant sampled frames with timestamps.
 
-- Video upload in Streamlit
-- OpenCV frame sampling
-- Original timestamps preserved for each sampled frame
-- Pretrained CLIP image and text embeddings
-- Cosine-similarity ranking
-- Matching frame thumbnails, timestamps, similarity scores
-- Timestamp-based playback of the original uploaded video
-- Query latency display
-- Reuse of frame embeddings when searching the same video with the same sampling interval
+## 🚀 Live Demo
 
-## Not yet implemented
+**Try VideoMind here:**  
+https://videomind-semantic-video-search-kzqtscxtwoqwdk3wjznwsn.streamlit.app/
 
-- FAISS indexing
-- Automatic grouping of frames into extracted video clips
-- Full temporal/action-sequence reasoning
-- MSR-VTT benchmark evaluation
-- Saved persistent index across application restarts
+## 🎯 Problem Statement
 
-## Setup on Windows / VS Code
+Finding a specific event or visual moment in a long video can be time-consuming. Traditional video playback requires users to manually search through the footage.
 
-1. Install Python 3.10 or 3.11 if possible.
-2. Open this folder in VS Code.
-3. Open Terminal > New Terminal.
-4. Create a virtual environment:
+VideoMind aims to simplify this process through AI-powered semantic search.
 
-   ```powershell
-   python -m venv venv
-   ```
+## 💡 Proposed Solution
 
-5. Activate it:
+VideoMind uses the **CLIP (Contrastive Language–Image Pre-training)** model to understand the relationship between natural-language descriptions and visual content.
 
-   ```powershell
-   .\venv\Scripts\activate
-   ```
+Users can:
+- Upload a video.
+- Enter a natural-language search query.
+- Retrieve the most relevant video frames.
+- View timestamps and similarity scores.
+- Play the original video from a selected timestamp.
 
-6. Install dependencies:
+## 🛠️ Tech Stack
 
-   ```powershell
-   python -m pip install --upgrade pip
-   python -m pip install -r requirements.txt
-   ```
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Interactive web interface |
+| OpenCV | Video processing and frame extraction |
+| PyTorch | Deep learning framework |
+| Hugging Face Transformers | Pretrained CLIP model integration |
+| CLIP | Text and image semantic matching |
 
-7. Run the app:
+## ⚙️ System Architecture
 
-   ```powershell
-   python -m streamlit run app.py
-   ```
+**Video Upload → Frame Extraction → Image Embeddings → Text Embedding → Cosine Similarity → Ranked Results**
 
-8. Open the local address Streamlit prints, usually `http://localhost:8501`.
-9. Upload a short video, enter a query, and click Search Video.
+### How It Works
 
-## Notes
+1. **Video Upload:** The user uploads a video through the Streamlit interface.
+2. **Frame Extraction:** OpenCV extracts frames at the selected sampling interval.
+3. **Image Embeddings:** CLIP converts the extracted frames into numerical feature representations.
+4. **Text Embedding:** The user's natural-language query is encoded into the same embedding space.
+5. **Similarity Matching:** Cosine similarity measures the relationship between text and image embeddings.
+6. **Result Ranking:** The application ranks the sampled frames and displays the most relevant results with timestamps.
 
-- The first run downloads the pretrained model and requires internet access.
-- CPU inference works but may be slower than a supported GPU.
-- Keep the first demo video short (about 10–30 seconds).
-- The app samples at a configurable interval and caps extraction at 120 frames.
-- A short action may be missed if it occurs between sampled frames.
-- Cosine similarity is not a probability.
-- The playback button starts the original video near a result timestamp; it does not extract a separate clip file.
-- For a fair evaluation, annotate relevant frames for a set of queries and calculate Precision@K and Recall@K. Do not report unmeasured values.
+## 📂 Project Structure
 
-## Suggested live demo
+```text
+VideoMind-Semantic-Video-Search/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-1. Upload a short video with clear activities.
-2. Search `a person walking`.
-3. Show matching frames and timestamps.
-4. Search `a person sitting` or another scene.
-5. Explain that CLIP matches the text embedding to image embeddings.
-6. State honestly that FAISS, temporal reasoning, clip extraction and benchmark evaluation are planned extensions.
+## 💻 Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Sauramita-17/VideoMind-Semantic-Video-Search.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd VideoMind-Semantic-Video-Search
+```
+
+### 3. Create a virtual environment (optional but recommended)
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Run the application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local URL displayed in the terminal, usually:
+
+`http://localhost:8501`
+
+## 📌 Current Prototype Scope
+
+- Semantic search over sampled video frames.
+- Natural-language text-to-image matching using CLIP.
+- Ranked visual results with timestamps.
+- Playback of the original video from selected timestamps.
+
+**Note:** This prototype performs frame-level semantic retrieval. It does not yet understand complete action sequences or generate separate video clips.
+
+## 🔮 Future Enhancements
+
+- Temporal action and event understanding.
+- Video clip extraction around matching timestamps.
+- Improved retrieval using vector databases.
+- Support for longer videos and larger datasets.
+- Advanced multimodal search capabilities.
+
+## 👩‍💻 Author
+
+**Sauramita Sen**
+
+GitHub: https://github.com/Sauramita-17
+
+---
+
+*VideoMind – Making video search smarter through natural language and AI.*

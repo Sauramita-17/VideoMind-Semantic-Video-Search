@@ -9,6 +9,15 @@ Instead of manually watching an entire video, users can upload a video, describe
 **Try VideoMind here:**  
 https://videomind-semantic-video-search-kzqtscxtwoqwdk3wjznwsn.streamlit.app/
 
+## Application Screenshots
+### 1. Video upload & processing
+![VideoMind Home Page](Screenshot%202026-12-31%20030056.png)
+
+### 2. Results
+![Video Upload](Screenshot%202026-12-31%20030116.png)
+![Video Processing](Screenshot%202026-12-31%20030128.png)
+![VideoMind Search Results](Screenshot%202026-12-31%20030138.png)
+
 ## 🎯 Problem Statement
 
 Finding a specific event or visual moment in a long video can be time-consuming. Traditional video playback requires users to manually search through the footage.
